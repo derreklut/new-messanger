@@ -1,0 +1,104 @@
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    .network-status {
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      background: #f0f8ff;
+      text-align: center;
+    }
+    .network-status.wrong-network {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+    }
+    .warning {
+      color: #856404;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .warning-section {
+      background: #fff3cd;
+      border-color: #ffeaa7;
+      text-align: center;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+    }
+    .btn-primary {
+      background: #0052FF;
+      color: white;
+    }
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+    .btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .message-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      resize: vertical;
+    }
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+    }
+    .wallet-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .message-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .address {
+      font-weight: bold;
+      color: #0052FF;
+    }
+    .timestamp {
+      color: #666;
+    }
+    .message-content {
+      line-height: 1.4;
+    }
+    .empty-state {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+      padding: 20px;
+    }

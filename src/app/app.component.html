@@ -1,0 +1,70 @@
+  <div class="container">
+      <h1>Base Message Board</h1>
+      
+      <!-- Network Status -->
+      <div class="network-status" [class.wrong-network]="!isCorrectNetwork">
+        <span *ngIf="currentNetwork">
+          Network: {{ currentNetwork }}
+          <span *ngIf="!isCorrectNetwork" class="warning">⚠️ Please switch to Base</span>
+        </span>
+      </div>
+      
+      <!-- Connection Section -->
+      <div class="section">
+        <button *ngIf="!isConnected" (click)="connectWallet()" class="btn btn-primary">
+          Connect Wallet
+        </button>
+        <div *ngIf="isConnected" class="wallet-info">
+          <span>Connected: {{ shortAddress }}</span>
+          <button *ngIf="!isCorrectNetwork" (click)="switchToBase()" class="btn btn-secondary">
+            Switch to Base
+          </button>
+        </div>
+      </div>
+
+      <!-- Message Form -->
+      <div *ngIf="isConnected && isCorrectNetwork" class="section">
+        <h3>Send Message</h3>
+        <div class="form-group">
+          <textarea 
+            [(ngModel)]="newMessage" 
+            placeholder="Enter your message (max 280 characters)" 
+            maxlength="280"
+            rows="3"
+            class="message-input"
+          ></textarea>
+          <div class="char-count">{{ newMessage.length }}/280</div>
+        </div>
+        <button 
+          (click)="sendMessage()" 
+          [disabled]="!newMessage || isLoading"
+          class="btn btn-primary"
+        >
+          {{ isLoading ? 'Sending...' : 'Send Message' }}
+        </button>
+      </div>
+
+      <!-- Messages List -->
+      <div class="section" *ngIf="isConnected && isCorrectNetwork">
+        <h3>Messages ({{ messages.length }})</h3>
+        <div *ngIf="messages.length === 0" class="empty-state">
+          No messages yet. Be the first to post!
+        </div>
+        <div *ngFor="let message of messages" class="message-card">
+          <div class="message-header">
+            <span class="address">{{ shortenAddress(message) }}</span>
+            <span class="timestamp">{{ formatTimestamp(message.timestamp) }}</span>
+          </div>
+          <div class="message-content">{{ message[1] }}</div>
+        </div>
+      </div>
+
+      <!-- Warning for wrong network -->
+      <div *ngIf="isConnected && !isCorrectNetwork" class="section warning-section">
+        <h3>⚠️ Wrong Network</h3>
+        <p>Please switch to Base network to send and view messages.</p>
+        <button (click)="switchToBase()" class="btn btn-primary">
+          Switch to Base Network
+        </button>
+      </div>
+    </div>
