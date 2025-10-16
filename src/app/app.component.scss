@@ -61,6 +61,7 @@
       border: 1px solid #ddd;
       border-radius: 4px;
       resize: vertical;
+      box-sizing: border-box;
     }
     .char-count {
       text-align: right;
